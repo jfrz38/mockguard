@@ -203,7 +203,7 @@ mockguard-scanner \
   --mode=FAIL
 ```
 
-The scanner is a CLI product. Its Kotlin implementation classes are not a supported programmatic API. See [the scanner guide](docs/scanner.md) for installation, all options, baselines, build-tool integration, formats, and limitations.
+The scanner is published as the CLI artifact `io.github.jfrz38:mockguard-scanner`. Its bytecode engine is a private build module bundled into the CLI, not a separately published or supported programmatic API. See [the scanner guide](docs/scanner.md) for installation, options, baselines, formats, and limitations.
 
 ## Compatibility
 
@@ -211,7 +211,7 @@ The project targets Java 17 and tests a specific JUnit, Mockito, Kotlin, and sca
 
 ## Architecture
 
-The runtime and scanner remain separate modules and releases in one repository. See [architecture](docs/architecture.md) for their responsibilities and compatibility boundary.
+The runtime and scanner remain separate products and releases in one repository; the scanner consists of a private engine and a CLI module. See [architecture](docs/architecture.md) for their responsibilities and compatibility boundary.
 
 ## Development
 
