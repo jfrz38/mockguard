@@ -36,7 +36,7 @@ dependencies {
 
 val emptyJavadocJar by tasks.registering(Jar::class) {
     archiveClassifier.set("javadoc")
-    from(rootProject.file("README.md")) {
+    from(file("README.md")) {
         rename { "README.md" }
     }
 }
