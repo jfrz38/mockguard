@@ -6,7 +6,6 @@ import com.mockguard.scanner.config.TestSelector
 import com.mockguard.scanner.output.ConsoleReporter
 import com.mockguard.scanner.output.JsonReporter
 import com.mockguard.scanner.output.SonarQubeReporter
-import com.mockguard.scanner.scanner.ClassFileScanner
 import java.nio.file.Paths
 
 fun main(args: Array<String>) {
@@ -27,12 +26,12 @@ fun main(args: Array<String>) {
     }
 
     val rawResult = try {
-        ClassFileScanner(
+        ScannerEngine().scan(
             classDirs = classDirs,
             includes = config.includes,
             excludes = config.excludes,
             tests = config.tests,
-        ).scan()
+        )
     } catch (error: IllegalArgumentException) {
         System.err.println("[mockguard-scanner] Error: ${error.message}")
         kotlin.system.exitProcess(1)

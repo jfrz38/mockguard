@@ -159,6 +159,9 @@ testing {
                         .withPathSensitivity(PathSensitivity.NONE)
 
                     doFirst {
+                        require(publishedScannerRuntime.files.none { it.name.startsWith("mockguard-scanner-engine-") }) {
+                            "The scanner engine must be embedded, not published as a Maven dependency"
+                        }
                         systemProperty(
                             "mockguard.scanner.classpath",
                             publishedScannerRuntime.asPath,

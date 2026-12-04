@@ -6,4 +6,5 @@ rootProject.name = "mockguard-root"
 
 include(":mockguard")
 include(":mockguard-scanner")
+include(":mockguard-scanner-engine")
 include(":mockguard-consumer-tests")
