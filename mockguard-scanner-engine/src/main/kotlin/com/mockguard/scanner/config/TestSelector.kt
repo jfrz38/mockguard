@@ -1,6 +1,6 @@
 package com.mockguard.scanner.config
 
-internal data class TestSelector(
+data class TestSelector(
     val className: String,
     val methodName: String,
     val methodDescriptor: String? = null,

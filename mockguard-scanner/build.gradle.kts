@@ -18,17 +18,22 @@ repositories {
     mavenCentral()
 }
 
+val embeddedEngine by configurations.creating {
+    isTransitive = false
+}
+
 dependencies {
-    implementation(libs.byte.buddy)
+    compileOnly(project(":mockguard-scanner-engine"))
     implementation(libs.gson)
+    add(embeddedEngine.name, project(":mockguard-scanner-engine"))
+    runtimeOnly(libs.byte.buddy)
 
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter.api)
     testRuntimeOnly(libs.junit.jupiter.engine)
     testImplementation(libs.mockito.core)
     testImplementation(libs.mockito.kotlin)
-    testImplementation(libs.byte.buddy.agent)
-    testImplementation(libs.groovy)
+    testImplementation(project(":mockguard-scanner-engine"))
     testImplementation(kotlin("test"))
 }
 
@@ -38,7 +43,7 @@ java {
 
 val emptyJavadocJar by tasks.registering(Jar::class) {
     archiveClassifier.set("javadoc")
-    from(rootProject.file("README.md")) {
+    from(file("README.md")) {
         rename { "README.md" }
     }
 }
@@ -60,13 +65,26 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
 
 val runtimeClasspath = configurations.runtimeClasspath
 
+tasks.jar {
+    dependsOn(embeddedEngine)
+    from({ zipTree(embeddedEngine.singleFile) }) {
+        exclude("META-INF/MANIFEST.MF")
+    }
+}
+
+tasks.named<Jar>("sourcesJar") {
+    from(project(":mockguard-scanner-engine").file("src/main/kotlin"))
+}
+
 val fatJar = tasks.register<Jar>("fatJar") {
     group = "distribution"
     description = "Builds the executable scanner CLI JAR."
     archiveBaseName.set("mockguard-scanner")
     archiveClassifier.set("cli")
-    dependsOn(runtimeClasspath)
-    from(sourceSets.main.map { it.output })
+    dependsOn(runtimeClasspath, tasks.jar)
+    from({ zipTree(tasks.jar.get().archiveFile.get().asFile) }) {
+        exclude("META-INF/MANIFEST.MF")
+    }
     from({
         runtimeClasspath.get().map { dependency ->
             if (dependency.isDirectory) dependency else zipTree(dependency)

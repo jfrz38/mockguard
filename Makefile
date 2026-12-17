@@ -33,13 +33,13 @@ test: ## run all tests
 	$(GRADLE) allCheck
 
 test-integration: ## run all integration tests across all modules
-	$(GRADLE) :mockguard:test :mockguard-scanner:test :mockguard-consumer-tests:runtimeConsumerTest :mockguard-consumer-tests:scannerConsumerTest :mockguard-consumer-tests:runtimePublicationTest :mockguard-consumer-tests:scannerPublicationTest --tests "*IntegrationTest*" --tests "*ConsumerIntegrationTest*" --tests "*PublicationJavaTest*"
+	$(GRADLE) :mockguard:test :mockguard-scanner-engine:test :mockguard-consumer-tests:runtimeConsumerTest :mockguard-consumer-tests:scannerConsumerTest :mockguard-consumer-tests:runtimePublicationTest :mockguard-consumer-tests:scannerPublicationTest --tests "*IntegrationTest*" --tests "*ConsumerIntegrationTest*" --tests "*PublicationJavaTest*"
 
 test-runtime-integration: ## run mockguard runtime integration tests only
 	$(GRADLE) :mockguard:test --tests "*IntegrationTest*"
 
 test-scanner-integration: ## run mockguard-scanner integration tests only
-	$(GRADLE) :mockguard-scanner:test --tests "*IntegrationTest*"
+	$(GRADLE) :mockguard-scanner-engine:test :mockguard-scanner:test
 
 test-consumer: ## run consumer tests only
 	$(GRADLE) consumerCheck

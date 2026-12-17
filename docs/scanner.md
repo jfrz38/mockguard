@@ -2,6 +2,8 @@
 
 `mockguard-scanner` is an optional static bytecode scanner for compiled JVM tests. It complements the runtime extension but cannot provide the same behavioral guarantees.
 
+The scanner publishes one Maven artifact, `mockguard-scanner`, alongside standalone CLI distributions. Its internal bytecode engine is embedded in the scanner JAR; it is not published as a separate programmatic API. The scanner targets Java 17 and does not require the MockGuard JUnit extension at runtime.
+
 ## Install
 
 Download a ZIP or TAR archive from a `scanner-vX.Y.Z` GitHub release and use the generated script:

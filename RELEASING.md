@@ -8,6 +8,7 @@ MockGuard publishes two independent products.
 | Scanner | `mockguard-scanner/build.gradle.kts` | `scanner-vX.Y.Z` | `io.github.jfrz38:mockguard-scanner` | `scannerCheck` |
 
 Do not synchronize versions unless both products independently need a release.
+The private scanner engine is bundled into the CLI JAR; it has no separate Maven coordinate or release.
 
 ## Prepare A Version
 
@@ -50,7 +51,7 @@ make publish-scanner-staging
 make publish-scanner-dryrun
 ```
 
-Staged Maven repositories are written under the selected module's `build/staging-deploy`. Publication smoke tests in `consumerCheck` compile and execute consumers against these staged artifacts.
+Runtime staging is under `mockguard/build/staging-deploy`; the scanner stages under `mockguard-scanner/build/staging-deploy`. Publication smoke tests in `consumerCheck` execute the CLI against its staged thin artifact.
 
 ## Failure Recovery
 

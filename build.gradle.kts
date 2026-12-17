@@ -18,6 +18,7 @@ val scannerCheck by tasks.registering {
     group = "verification"
     description = "Checks the MockGuard scanner product."
     dependsOn(
+        ":mockguard-scanner-engine:check",
         ":mockguard-scanner:check",
         ":mockguard-consumer-tests:scannerConsumerTest",
         ":mockguard-consumer-tests:scannerPublicationTest",
